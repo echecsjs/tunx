@@ -74,15 +74,15 @@ Offset from config data start to the number of tiebreaks (U8).
 const CONFIG_OFFSET_TIEBREAK_COUNT = 0x1b;
 
 /**
- * Offset from the start of the config data (after marker + 4) to
- * the total-rounds field (U16LE).
- */
+Offset from the start of the config data (after marker + 4) to
+the total-rounds field (U16LE).
+*/
 const CONFIG_OFFSET_TOTAL_ROUNDS = 0x00;
 
 /**
- * Offset from the start of the config data (after marker + 4) to
- * the current-round field (U8).
- */
+Offset from the start of the config data (after marker + 4) to
+the current-round field (U8).
+*/
 const CONFIG_OFFSET_CURRENT_ROUND = 0x11;
 
 /**
@@ -91,9 +91,9 @@ Offset from config data start to the tournament end date (U32LE, YYYYMMDD).
 const CONFIG_OFFSET_END_DATE = 0x4b;
 
 /**
- * Offset from the start of the config data (after marker + 4) to
- * the player-count field (U16LE).
- */
+Offset from the start of the config data (after marker + 4) to
+the player-count field (U16LE).
+*/
 const CONFIG_OFFSET_PLAYER_COUNT = 0x13;
 
 /**
@@ -142,9 +142,9 @@ Fixed size of every pairing record in bytes.
 const PAIRING_RECORD_SIZE = 21;
 
 /**
- * Metadata string field indices (0-based).
- * Not all indices carry data in every file; spare indices are empty strings.
- */
+Metadata string field indices (0-based).
+Not all indices carry data in every file; spare indices are empty strings.
+*/
 const METADATA = {
   CATEGORIES: 13,
   CHIEF_ARBITER: 3,
@@ -164,8 +164,8 @@ const METADATA = {
 } as const;
 
 /**
- * Player string field indices (0-based within each player's 30-string block).
- */
+Player string field indices (0-based within each player's 30-string block).
+*/
 const PLAYER_STRINGS = {
   CLUB: 9,
   FEDERATION: 10,
@@ -180,9 +180,9 @@ const PLAYER_STRINGS = {
 } as const;
 
 /**
- * Maps TUNX tiebreak codes (low byte of U16LE) to Tiebreak type strings.
- * Only the low byte is meaningful; the high byte is always 0x00.
- */
+Maps TUNX tiebreak codes (low byte of U16LE) to Tiebreak type strings.
+Only the low byte is meaningful; the high byte is always 0x00.
+*/
 const TIEBREAK_CODE = {
   0x0b: 'progressive',
   0x25: 'performance-rating',
@@ -198,8 +198,8 @@ const TIEBREAK_CODE = {
 } as const;
 
 /**
- * Maps TUNX tournament type codes (U8 at config offset 0x0B) to type strings.
- */
+Maps TUNX tournament type codes (U8 at config offset 0x0B) to type strings.
+*/
 const TOURNAMENT_TYPE_CODE: Record<number, string> = {
   0x00: 'swiss',
   0x01: 'round-robin',
@@ -207,8 +207,8 @@ const TOURNAMENT_TYPE_CODE: Record<number, string> = {
 } as const;
 
 /**
- * Result codes stored in the pairing record.
- */
+Result codes stored in the pairing record.
+*/
 const RESULT_CODE = {
   BLACK_WINS: 3,
   BLACK_WINS_FORFEIT: 5,
