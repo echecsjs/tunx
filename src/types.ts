@@ -102,15 +102,16 @@ interface RawTournament {
 
 interface RoundResult {
   color: '-' | 'b' | 'w';
+  // eslint-disable-next-line unicorn/no-null -- null marks a bye with no opponent (public data shape)
   opponentId: number | null;
   result: ResultCode;
   round: number;
 }
 
 /**
- * Tiebreak identifiers. Used as values in `Tournament.tiebreaks` (string[]).
- * Kept for documentation/reference.
- */
+Tiebreak identifiers. Used as values in `Tournament.tiebreaks` (string[]).
+Kept for documentation/reference.
+*/
 type Tiebreak =
   | 'average-rating'
   | 'buchholz'

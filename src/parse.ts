@@ -73,9 +73,9 @@ function findMarker(buffer: Uint8Array, marker: number): number {
 }
 
 /**
- * Map a TUNX result code to a ResultCode from WHITE's perspective.
- * Returns undefined for unknown codes.
- */
+Map a TUNX result code to a ResultCode from WHITE's perspective.
+Returns undefined for unknown codes.
+*/
 function mapResultCode(code: number): ResultCode | undefined {
   switch (code) {
     case RESULT_CODE.UNPAIRED: {
@@ -358,15 +358,16 @@ function readRoundPairings(
 }
 
 /**
- * Parse a TUNX binary tournament file.
- *
- * @param input - Raw bytes of the `.TUNX` file.
- * @param options - Optional error/warning callbacks.
- * @returns Parsed `TournamentData`, or `undefined` if the file is invalid.
- */
+Parse a TUNX binary tournament file.
+
+@param input - Raw bytes of the `.TUNX` file.
+@param options - Optional error/warning callbacks.
+@returns Parsed `TournamentData`, or `undefined` if the file is invalid.
+*/
 export default function parse(
   input: Uint8Array,
   options?: ParseOptions,
+  // eslint-disable-next-line unicorn/no-null -- null signals a parse failure (public API)
 ): TournamentData | null {
   const onError = options?.onError;
 
